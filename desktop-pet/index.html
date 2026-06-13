@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Pet</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="Desktop pet stage">
+    <div class="pet-layer" id="petLayer"></div>
+
+    <section class="settings-backdrop" id="settingsBackdrop" aria-hidden="true"></section>
+    <section class="settings-panel" id="settingsPanel" aria-hidden="true" aria-label="Pet settings">
+      <header class="settings-panel__header">
+        <div>
+          <p class="settings-panel__eyebrow">Desktop Pet</p>
+          <h1 class="settings-panel__title">Settings</h1>
+        </div>
+        <button class="icon-button" id="closeSettings" type="button" aria-label="Close settings">&times;</button>
+      </header>
+
+      <div class="settings-panel__body">
+        <div class="settings-grid">
+          <label class="toggle">
+            <input id="remindersEnabled" type="checkbox" />
+            <span>Enable Reminders</span>
+          </label>
+          <label class="toggle">
+            <input id="sleepEnabled" type="checkbox" />
+            <span>Enable Sleep Mode</span>
+          </label>
+          <label class="toggle">
+            <input id="randomReminderMode" type="checkbox" />
+            <span>Random Reminder Mode</span>
+          </label>
+          <label class="toggle">
+            <input id="sequentialReminderMode" type="checkbox" />
+            <span>Sequential Reminder Mode</span>
+          </label>
+
+          <label class="field">
+            <span>Pet Width</span>
+            <input id="petWidth" type="range" min="80" max="220" step="1" />
+            <output id="petWidthOut"></output>
+          </label>
+          <label class="field">
+            <span>Pet Height</span>
+            <input id="petHeight" type="range" min="100" max="280" step="1" />
+            <output id="petHeightOut"></output>
+          </label>
+          <label class="field">
+            <span>Start X Position</span>
+            <input id="startX" type="range" min="0" max="100" step="1" />
+            <output id="startXOut"></output>
+          </label>
+          <label class="field">
+            <span>Bottom Gap</span>
+            <input id="bottomGap" type="range" min="0" max="180" step="1" />
+            <output id="bottomGapOut"></output>
+          </label>
+          <label class="field">
+            <span>Movement Speed</span>
+            <input id="movementSpeed" type="range" min="8" max="180" step="1" />
+            <output id="movementSpeedOut"></output>
+          </label>
+          <label class="field">
+            <span>Message Interval</span>
+            <input id="messageInterval" type="range" min="5" max="240" step="1" />
+            <output id="messageIntervalOut"></output>
+          </label>
+          <label class="field">
+            <span>Message Duration</span>
+            <input id="messageDuration" type="range" min="3" max="30" step="1" />
+            <output id="messageDurationOut"></output>
+          </label>
+          <label class="field">
+            <span>Sleep Interval</span>
+            <input id="sleepInterval" type="range" min="10" max="480" step="1" />
+            <output id="sleepIntervalOut"></output>
+          </label>
+          <label class="field">
+            <span>Sleep Duration</span>
+            <input id="sleepDuration" type="range" min="3" max="45" step="1" />
+            <output id="sleepDurationOut"></output>
+          </label>
+          <label class="field">
+            <span>Bubble Scale</span>
+            <input id="bubbleScale" type="range" min="0.7" max="2" step="0.01" />
+            <output id="bubbleScaleOut"></output>
+          </label>
+          <label class="field">
+            <span>Bubble X Offset</span>
+            <input id="bubbleXOffset" type="range" min="-200" max="200" step="1" />
+            <output id="bubbleXOffsetOut"></output>
+          </label>
+          <label class="field">
+            <span>Bubble Y Offset</span>
+            <input id="bubbleYOffset" type="range" min="-260" max="120" step="1" />
+            <output id="bubbleYOffsetOut"></output>
+          </label>
+          <label class="field">
+            <span>ZZZ X Offset</span>
+            <input id="zzzXOffset" type="range" min="-200" max="200" step="1" />
+            <output id="zzzXOffsetOut"></output>
+          </label>
+          <label class="field">
+            <span>ZZZ Y Offset</span>
+            <input id="zzzYOffset" type="range" min="-260" max="120" step="1" />
+            <output id="zzzYOffsetOut"></output>
+          </label>
+        </div>
+
+        <section class="reminders-manager" aria-label="Reminder management">
+          <div class="reminders-manager__header">
+            <div>
+              <span class="reminders-manager__eyebrow">Reminders</span>
+              <h2 class="reminders-manager__title">Reminder List</h2>
+            </div>
+            <button class="button button--ghost" id="addReminder" type="button">Add Reminder</button>
+          </div>
+          <div class="reminders-list" id="remindersList" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <footer class="settings-panel__footer">
+        <button class="button button--ghost" id="resetSettings" type="button">Reset</button>
+        <button class="button button--ghost" id="saveSettings" type="button">Save</button>
+        <button class="button button--primary" id="closeSettingsFooter" type="button">Close</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

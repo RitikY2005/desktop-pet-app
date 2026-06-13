@@ -1,0 +1,582 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap");
+@layer reset, theme, base, variables, helpers, utilities;
+@layer variables {
+  :root {
+    /* ------------------------------ */
+    /* ------  Base Variables ------ */
+    /* ------------------------------ */
+    --content-width: 76.875rem;
+    --content-fluid-width: 116.25rem;
+    --container-offset: .9375rem;
+    --container-width: calc(var(--content-width) + (var(--container-offset) * 2));
+    --container-fluid-width: calc(var(--content-fluid-width) + (var(--container-offset) * 2));
+    /* ------------------------------- */
+    /* -------  Border Radius ------- */
+    /* ------------------------------ */
+    /* ----------------------------------- */
+    /* ------  Typography Variables ------ */
+    /* ----------------------------------- */
+    --ff-lato: 'Lato', sans-serif;
+    --ff-montserrat: 'Montserrat', sans-serif;
+    --ff-roboto: 'Roboto', sans-serif;
+    --ff-flow-circular: 'Flow Circular', cursive;
+    /* ------------------------------ */
+    /* ------  Color Variables ------ */
+    /* ------------------------------ */
+    --dark-color: 16.23% 0.021 275.07;
+    --light-color: 88.26% 0.049 277.68;
+    --black-color: 0% 0 0;
+    --white-color: 100% 0 0;
+    --hover-color: 60.23% 0.048 210.71;
+    --page-bg-color: 17.76% 0 0;
+    --google-pixel-sea-color: 94.39% 0.021 236.76;
+    --google-mint-green-color: 94.74% 0.033 162.29;
+    --sorta-sage-color: 71.64% 0.016 181.58;
+    --windows-main-color: 21.27% 0.003 247.94;
+    --windows-taskbar-bg-color: 94.11% 0.019 248.03;
+    --windows-taskbar-border-color: 80.13% 0.013 247.98;
+    --windows-logo-color: 60.97% 0.157 247.14;
+    --windows-logo-accent-color: 77.97% 0.157 247.14;
+    --windows-timeline-button-color: 29.68% 0.002 106.51;
+    --windows-border-color: 87.24% 0.031 258.94;
+    --windows-text-color: 23.93% 0 0;
+    --windows-placeholder-color: 51.88% 0.005 236.57;
+    --windows-dark-border-color: 79.21% 0 0;
+    --windows-popup-light-bg-color: 98.21% 0 0;
+    --windows-search-icon-color: 28.5% 0 0;
+    --taskbar-main-color: 21.27% 0.003 247.94;
+    --taskbar-border-color: 79.58% 0.012 252.11;
+    --placeholder-color: 62.85% 0.006 247.92;
+    --taskbar-icon-bg-color: 97.01% 0.009 242.84;
+    --taskbar-items-border-radius: 4px;
+    --taskbar-item-border-color: 89.52% 0.018 245.41;
+    --search-bg-color: 96.99% 0.01 267.36;
+    --tastkab-search-border-color: 87.85% 0.031 258.94;
+    --taskbar-search-icon-color: 37.21% 0.002 67.76;
+  }
+}
+@layer reset {
+  /* -------------------------------- */
+  /* ----------- R e s et ----------- */
+  /* -------------------------------- */
+  /* Box sizing rules */
+  html {
+    box-sizing: border-box;
+  }
+  /* Set core root defaults */
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+  *, *:before, *:after {
+    box-sizing: inherit;
+  }
+  /* Remove default margin */
+  body,
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  figure,
+  picture,
+  blockquote {
+    margin: 0;
+    padding: 0;
+  }
+  /* Percentage based heights */
+  html, body {
+    block-size: 100%;
+  }
+  /* make image easier to work with */
+  img, picture, video, canvas, svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+  }
+  /* make svg hover easier */
+  svg {
+    fill: currentColor;
+  }
+  /* make form easier to work with */
+  input, button, textarea, select {
+    letter-spacing: inherit;
+    word-spacing: inherit;
+    font: inherit;
+  }
+  /* Chrome, Safari, Edge, Opera */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  /* Firefox */
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
+  /* More sensible line-wrapping */
+  p, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  /* reset link default syles */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* A elements that don't have a class get default styles */
+  a:not([class]) {
+    text-decoration-skip-ink: auto;
+  }
+  /* Remove all animations, transitions and smooth scroll for people that prefer not to see them */
+  @media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  /* React Framework Specific */
+  #root, #__next {
+    isolation: isolate;
+  }
+}
+@layer theme {
+  html {
+    color-scheme: light;
+  }
+  html[data-theme=dark] {
+    color-scheme: dark;
+  }
+  @supports not (color-scheme: dark) {
+    html[data-theme=dark] {
+      background-color: oklch(var(--page-bg-color));
+    }
+  }
+}
+@layer base {
+  /* Set core body defaults */
+  body {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    font-family: var(--ff-roboto);
+    font-weight: 400;
+    font-size: 0.875rem;
+    text-rendering: optimizeSpeed;
+    line-height: 1.5;
+    text-transform: capitalize;
+    -webkit-font-smoothing: antialiased;
+    background-image: url(https://cdn.mos.cms.futurecdn.net/Xy86LZFecmruiffQHiNDp7.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  .main {
+    overflow: hidden;
+    position: relative;
+  }
+}
+@layer utilities {
+  /* -------------------------------- */
+  /* ------- Utility Classews ------- */
+  /* -------------------------------- */
+  /* set up containers */
+  .site-container {
+    overflow: hidden;
+  }
+  .container {
+    margin-inline: auto;
+    padding-inline: var(--container-offset);
+    max-inline-size: var(--content-width);
+  }
+  .container-fluid {
+    margin-inline: auto;
+    padding-inline: var(--container-offset);
+    max-width: var(--container-fluid-width);
+  }
+  /* display utility classes */
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .d-block {
+    display: block;
+  }
+}
+@layer helpers {
+  .is-hidden {
+    display: none !important; /* stylelint-disable-line declaration-no-important */
+  }
+  /* utility classes for reseting som default styles*/
+  .btn-reset {
+    border: none;
+    padding: 0;
+    background-color: transparent;
+    cursor: pointer;
+  }
+  .list-reset {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .input-reset {
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    outline: none;
+    border-radius: 0;
+    background-color: var(--color-white);
+  }
+  .input-reset::-webkit-search-decoration, .input-reset::-webkit-search-cancel-button, .input-reset::-webkit-search-results-button, .input-reset::-webkit-search-results-decoration {
+    display: none;
+  }
+  .input-reset::-ms-reveal, .input-reset::-ms-clear {
+    display: none;
+  }
+  .input-reset::-webkit-file-upload-button {
+    visibility: hidden;
+  }
+  .input-reset::-webkit-outer-spin-button, .input-reset::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  /* sr only utility class */
+  .visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    margin: -0.0625rem;
+    border: 0;
+    padding: 0;
+    inline-size: 0.0625rem;
+    block-size: 0.0625rem;
+    clip: rect(0 0 0 0);
+  }
+  /* focus visible class */
+  .js-focus-visible :focus:not(.focus-visible) {
+    outline: none;
+  }
+  /* Disable scroll */
+  .dis-scroll {
+    position: fixed;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    overflow: hidden;
+    inline-size: 100%;
+    block-size: 100vh;
+    block-size: 100dvh;
+    overscroll-behavior: none;
+  }
+  /* Disable scroll on ios devaices */
+  .page--ios .dis-scroll {
+    position: relative;
+  }
+  /* Align elements to center */
+  .centered {
+    text-align: center;
+  }
+  /* Inherit Box sizing to swiper js swiper wrapper class */
+  .swiper-wrapper {
+    box-sizing: inherit;
+  }
+}
+@layer taskbar.support {
+  .item-hover {
+    background-color: oklch(var(--taskbar-icon-bg-color)/0);
+    border: 1px solid oklch(var(--taskbar-item-border-color)/0);
+    border-radius: var(--taskbar-items-border-radius);
+    transition: background-color 300ms ease-in-out, border-color 300ms ease-in-out;
+  }
+  .item-hover:is(:focus-visible, :hover) {
+    background-color: oklch(var(--taskbar-icon-bg-color)/1);
+    border-color: oklch(var(--taskbar-item-border-color)/1);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 8px;
+    aspect-ratio: 1;
+  }
+  .btn__icon {
+    block-size: 24px;
+    inline-size: 24px;
+  }
+}
+@layer taskbar {
+  .taskbar {
+    overflow: hidden;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    block-size: 47px;
+    padding-inline: 12px;
+    background-color: oklch(var(--windows-taskbar-bg-color)/0.8);
+    border-block-start: 0.0625rem solid oklch(var(--taskbar-border-color));
+    backdrop-filter: blur(1.5rem);
+  }
+}
+@layer taskbar.weather {
+  .weather {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 7px;
+    padding-inline: 10px;
+  }
+  .weather__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .weather__icon svg {
+    block-size: 24px;
+    inline-size: 24px;
+  }
+  .weather__text {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .weather__status {
+    font-weight: 300;
+  }
+}
+@layer taskbar.start-menu {
+  .start-btn {
+    position: relative;
+    block-size: 41px;
+    inline-size: 41px;
+    padding-inline: 8px;
+    aspect-ratio: 1;
+  }
+  .start-btn__top-block::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-start: 8px;
+    block-size: 11px;
+    inline-size: 11px;
+    background: linear-gradient(135deg, rgb(78, 208, 254) 0%, rgb(37, 163, 233) 50%);
+  }
+  .start-btn__top-block::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    block-size: 11px;
+    inline-size: 11px;
+    background: linear-gradient(135deg, rgb(45, 173, 236) 0%, rgb(14, 135, 220) 50%);
+  }
+  .start-btn__bottom-block::before {
+    content: "";
+    position: absolute;
+    inset-block-end: 8px;
+    inset-inline-start: 8px;
+    block-size: 11px;
+    inline-size: 11px;
+    background: linear-gradient(135deg, rgb(37, 163, 232) 0%, rgb(0, 120, 211) 50%);
+  }
+  .start-btn__bottom-block::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 8px;
+    inset-inline-end: 8px;
+    block-size: 11px;
+    inline-size: 11px;
+    background: linear-gradient(135deg, rgb(16, 137, 222) 0%, rgb(1, 121, 211) 50%);
+  }
+}
+@layer taskbar.navigation {
+  .nav {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+  }
+}
+@layer forms {
+  .search-form__field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 6px;
+    padding-inline-start: 1rem;
+    padding-inline-end: 5px;
+    background-color: oklch(var(--search-bg-color));
+    border: 1px solid oklch(var(--tastkab-search-border-color));
+    border-radius: 2rem;
+    transition: background-color 100ms ease-in-out;
+  }
+  .search-form__field:is(:hover) {
+    background-color: oklch(var(--search-bg-color)/0.6);
+  }
+  .search-form__btn .bing {
+    block-size: 20px;
+    inline-size: 20px;
+  }
+}
+@layer taskbar.timeline-button {
+  .timeline-btn {
+    --_-timeline-dark-block-color: 29.42% 0.001 17.24;
+    position: relative;
+    block-size: 40px;
+    inline-size: 40px;
+    z-index: 1;
+    aspect-ratio: 1;
+    isolation: isolate;
+  }
+  .timeline-btn::before {
+    content: "";
+    position: absolute;
+    inset-block-end: 8px;
+    inset-inline-start: 8px;
+    block-size: 1rem;
+    inline-size: 1rem;
+    background-color: oklch(var(--_-timeline-dark-block-color));
+  }
+  .timeline-btn::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    block-size: 1rem;
+    inline-size: 1rem;
+    background-color: oklch(var(--white-color)/0.7);
+  }
+}
+@layer taskbar.app-list {
+  .app-list {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+}
+@layer taskbar.system-tray {
+  .system-tray {
+    display: flex;
+    align-items: center;
+  }
+}
+@layer taskbar.date-time {
+  .date-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-block: 7px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .date-time #date {
+    letter-spacing: 1.1px;
+  }
+}
+@layer taskbar.start-popup {
+  .popup-menu {
+    --_-popup-bottom-bg-color: 93.84% 0.015 260.73;
+    overflow: hidden;
+    position: absolute;
+    inset-block-end: -1000px;
+    inset-inline-start: 50%;
+    display: flex;
+    flex-direction: column;
+    max-block-size: 724px;
+    min-block-size: 468px;
+    inline-size: 640px;
+    background-color: oklch(var(--windows-popup-light-bg-color)/0.7);
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+    backdrop-filter: blur(1.5rem);
+    border: 1px solid oklch(var(--windows-dark-border-color));
+    border-radius: 8px;
+    transform: translatex(-50%);
+    transition: bottom 0.3s ease-in-out;
+  }
+  .popup-menu__top {
+    padding-block: 36px;
+    padding-inline: 36px;
+  }
+  .popup-menu__top .search-form {
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  }
+  .popup-menu__top .search-form__btn {
+    color: oklch(var(--windows-search-icon-color));
+  }
+  .popup-menu__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-start: auto;
+    padding-block: 1rem;
+    padding-inline: 36px;
+    background-color: oklch(var(--_-popup-bottom-bg-color)/0.5);
+    backdrop-filter: blur(1.5rem);
+    border-block-start: 1px solid oklch(var(--windows-border-color));
+  }
+  .popup-menu--active {
+    inset-block-end: 12px;
+  }
+}
+@layer user {
+  .user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 4px;
+    padding-inline: 12px;
+    background-color: oklch(var(--white-color)/0);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 350ms ease-in-out;
+  }
+  .user:is(:focus-visible, :hover) {
+    background-color: oklch(var(--white-color)/1);
+  }
+  .user__avatar {
+    overflow: hidden;
+    block-size: 32px;
+    inline-size: 32px;
+    border-radius: 50%;
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */
+
+
+/* pet container settings */
+
+.pet-container {
+  position: fixed;
+  left: 0;
+  bottom: 50px;
+
+  width: 100vw;
+  height: 700px;
+
+  z-index: 9999;
+  pointer-events: none; /* allows clicks to pass through */
+  /* background-color: red; */
+}
+
+.pet-container iframe {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  background: transparent;
+
+  pointer-events: auto; /* pet remains interactive */
+}
